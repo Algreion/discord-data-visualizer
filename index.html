@@ -46,7 +46,7 @@ button.b{background:var(--br);border:0;border-radius:4px;padding:7px 14px;color:
 .bar{display:flex;align-items:center;gap:10px;padding:5px 8px;border-radius:4px;cursor:pointer;position:relative}.bar:hover{background:var(--hv)}.bar span{flex:0 0 230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar i{height:8px;border-radius:4px;background:var(--br)}
 .bn{position:relative;height:100px;border-radius:8px 8px 0 0}.ah{position:relative;z-index:1;display:flex;align-items:flex-end;gap:16px;padding:0 16px;margin-top:-40px;background:var(--b2);border-radius:0 0 8px 8px;padding-bottom:14px}.ah .av{width:80px;height:80px;border:6px solid var(--b2);font-size:32px;margin-top:0}.ah h2{margin:0}
 .sc{background:var(--b2);border-radius:8px;padding:6px 16px;margin:16px 0}.rw{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--ln)}.rw:last-child{border:0}.rw small{display:block;font-size:12px;font-weight:600;color:var(--mu);margin-bottom:2px}.rw div:last-child{text-align:right;overflow-wrap:anywhere}
-h3.sec{margin:24px 0 0}.chip{display:inline-flex;gap:6px;align-items:center;background:var(--b2);border-radius:14px;padding:3px 10px;margin:0 6px 6px 0}.chip img{height:20px}.badge{font-size:11px;background:var(--br);border-radius:4px;padding:1px 6px;color:var(--on)}.badge.r{background:var(--rd)}
+h3.sec{margin:24px 0 0}.chip{display:inline-flex;gap:6px;align-items:center;vertical-align:middle;box-sizing:border-box;min-height:28px;background:var(--b2);border-radius:14px;padding:3px 10px;margin:0 6px 6px 0}.chip img{height:20px}.badge{font-size:11px;background:var(--br);border-radius:4px;padding:1px 6px;color:var(--on)}.badge.r{background:var(--rd)}
 .blur .sens{filter:blur(6px);user-select:none}details{margin-left:14px}summary{cursor:pointer}.lf{margin-left:14px;overflow-wrap:anywhere}.lf code{color:var(--br-t)}.string{color:var(--sx-s)}.number{color:var(--sx-n)}.boolean{color:var(--sx-b)}#jt{font:13px/1.6 ui-monospace,Consolas,monospace}#jt button{margin:4px 14px}
 .tbl{width:100%;border-collapse:collapse}.tbl td{padding:6px 8px;border-bottom:1px solid var(--ln)}.tbl tr[data-a]{cursor:pointer}.tbl tr[data-a]:hover{background:var(--hv)}
 #modal{position:fixed;inset:0;background:var(--scr);display:none;place-items:center;z-index:9}.mc{background:var(--bg);border-radius:8px;padding:20px;width:min(560px,92vw);max-height:80vh;overflow:auto}.mc dt{color:var(--mu);font-size:12px;margin-top:8px}.mc dd{margin:0;overflow-wrap:anywhere}.mc pre{white-space:pre-wrap;background:var(--b2);padding:8px;border-radius:4px}
@@ -168,6 +168,8 @@ body.noside #side{display:none}#top #sdt{display:none}body.noside #top #sdt{disp
 #land .rnd:hover{background:var(--sel);color:var(--tx)}#land .rnd svg{display:block;width:20px;height:20px;fill:currentColor}
 #gh{left:22px;bottom:11px}#help{right:22px;bottom:52px}
 #land~#modal{z-index:30}
+/* demo banner */
+.dbn{flex:none;display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 12px;background:var(--br);color:#fff;font-size:13px;font-weight:600;border-top-left-radius:8px}.dbn button{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:4px;padding:3px 10px;font-size:13px;font-weight:600}.dbn button:hover{background:rgba(255,255,255,.32)}.dbn~#top{border-top-left-radius:0}
 /* settings: add data */
 #sp .adz{display:flex;align-items:center;gap:6px;margin:0;padding:5px 6px 5px 10px;border-width:2px;border-radius:6px;background:var(--b3)}#sp .adz.over{border-color:var(--hi);background:var(--br-a)}#sp .adz span{flex:1;font-size:13px;color:var(--mu)}#sp .adz button{padding:3px 10px;font-size:13px}#sp .ast{font-size:12px;color:var(--mu);margin-top:4px}#sp .acs{flex-wrap:wrap;gap:6px;padding:0 0 6px}#sp .acs button{padding:4px 10px;font-size:13px}#sp{padding:12px 14px}#sp .sg h4,#sp>h4{margin:10px 0 5px!important}#sp .sg{gap:12px}#sp label.sw{padding:3px 0}#sp .sg1{grid-template-columns:auto minmax(140px,1fr)}#sp .sg1 select{width:100%}#sp .sg1 input,#sp .sg1 select{font-size:14px}#sp .sb{gap:6px}#sp .sb button{padding:7px 10px;font-size:13px}
 </style></head><body>
@@ -272,13 +274,14 @@ async function readCap(list,name){for(const[p,f]of list){const m=/^(.*\/)?manife
 async function capsIn(){const out=[];for(const[k,f]of S.F){if(!/\.zip$/i.test(k))continue;try{const l=await unzip(f.z?await f.blob():f,1);if(l&&!okPkg(l)){const c=await readCap(l,k.split('/').pop());if(c){c.inner=1;c.paths=[S.Fp.get(k)];S.capKeys.add(k);out.push(c)}}}catch{}}
  for(const k of [...S.F.keys()]){const m=/^(.*\/)?manifest\.json$/.exec(k),pre=m&&(m[1]||'');if(!m||!S.F.has(pre+'users.json'))continue;const c=await readCap([...S.F].filter(([p])=>p.startsWith(pre)),pre.replace(/\/$/,'')||'Capture');if(c){c.inner=1;c.paths=c.keys.map(x=>S.Fp.get(x));c.keys.forEach(x=>S.capKeys.add(x));out.push(c)}}
  return out}
+const fBlob=async f=>f.blob?await f.blob():f;
 const capMe=()=>{const m=S.caps.find(c=>c.man.me?.id)?.man.me;return m?{id:String(m.id),username:m.username||undefined,global_name:m.global_name||null}:null};
-async function capAv(){const c=S.caps.find(c=>c.man.me?.avatar&&c.get(c.man.me.avatar));try{return c?URL.createObjectURL(await c.get(c.man.me.avatar).blob()):''}catch{return''}}
+async function capAv(){const c=S.caps.find(c=>c.man.me?.avatar&&c.get(c.man.me.avatar));try{return c?URL.createObjectURL(await fBlob(c.get(c.man.me.avatar))):''}catch{return''}}
 const UNK=/^(unknown|unknown[ -](channel|server|dm|participant|user)|unnamed( server)?|server \d+|deleted user( ?#?\d+)?)$/i;
 /* merge the captures into the loaded data: others' messages go to c.oth, yours (if Discord's package lacks them) to c.msgs */
 async function applyCaps(){if(!S.caps.length)return;const me=S.U.id?String(S.U.id):null;let ren=0,own=0;
  for(const cap of S.caps){const{man,users}=cap;
-  for(const[id,u]of Object.entries(users||{})){let x=S.cu.get(id);if(!x)S.cu.set(id,x={n:u.global_name||(/^deleted_user_[0-9a-f]+$/i.test(u.username||'')?'Deleted User':u.username)||id,h:u.username||null,g:u.global_name||null,bot:!!u.bot,av:''});if(!x.av&&u.avatar&&cap.get(u.avatar))try{x.av=URL.createObjectURL(await cap.get(u.avatar).blob())}catch{}}
+  for(const[id,u]of Object.entries(users||{})){let x=S.cu.get(id);if(!x)S.cu.set(id,x={n:u.global_name||(/^deleted_user_[0-9a-f]+$/i.test(u.username||'')?'Deleted User':u.username)||id,h:u.username||null,g:u.global_name||null,bot:!!u.bot,av:''});if(!x.av&&u.avatar&&cap.get(u.avatar))try{x.av=URL.createObjectURL(await fBlob(cap.get(u.avatar)))}catch{}}
   for(const[cid,e]of Object.entries(man.channels||{})){if(!e.file||!cap.get(e.file))continue;let d;try{d=JSON.parse(await cap.get(e.file).text())}catch{S.warn.push(cap.name+': '+e.file);continue}
    const gid=e.guildId?String(e.guildId):null,gn=gid&&(man.guilds?.[gid]?.name||d.guildName)||null,dm=e.kind==='dm'||!gid&&e.kind!=='guild';let c=S.ch.get(cid);
    if(!c){const s=dm?srvGet('@dm','Direct Messages'):gid&&srvById(gid)||srvGet(gid||'n:Unknown server',gn||'Unknown server',gid),key=s.key;c={id:cid,msgs:[],srv:key,dm,type:dm?'DM':'GUILD_TEXT',cap:1};S.ch.set(cid,c);s.chans.push(c);
@@ -492,7 +495,7 @@ function md(s){if(!s)return'';const jb=isJumbo(s);const K=[],P=h=>'\0'+(K.push(h
  .replace(/\|\|([\s\S]+?)\|\|/g,'<span class="sp">$1</span>').replace(/\*\*([\s\S]+?)\*\*/g,'<b>$1</b>').replace(/__([\s\S]+?)__/g,'<u>$1</u>')
  .replace(/\*([^\s*][^*]*?)\*/g,'<i>$1</i>').replace(/(^|\W)_([^_\n]+)_(?!\w)/g,'$1<i>$2</i>').replace(/~~([\s\S]+?)~~/g,'<s>$1</s>');
  const out=s.replace(/\0(\d+)\0/g,(_,i)=>K[i]);return jb?'<span class="jb">'+out+'</span>':out}
-const att=m=>m.a?String(m.a).split(/\s+/).filter(u=>/^https?:/.test(u)).map(u=>{let n=u;try{n=decodeURIComponent(u.split('?')[0].split('/').pop())}catch{}return`<div class="att" data-u="${E(u)}" data-t="${m.t}" data-n="${E(n)}"${m.u?` data-au="${E(m.u)}"`:''}>${ico('clip')} <b>${E(n)}</b> <small>${S.cfg.local?'Fully local: not loaded':'Click to load'}</small></div>`}).join(''):'';
+const att=m=>m.a?String(m.a).split(/\s+/).filter(u=>/^https?:/.test(u)).map(u=>{let n=u;try{n=decodeURIComponent(u.split('?')[0].split('/').pop())}catch{}const da=S.demoA?.[n];return`<div class="att" data-u="${E(u)}" data-t="${m.t}" data-n="${E(n)}"${m.u?` data-au="${E(m.u)}"`:''}>${da?`<img src="${da}" alt="${E(n)}" ${/\.jpg$/.test(n)?'width="400" height="300"':'width="300" height="300"'}>`:`${ico('clip')} <b>${E(n)}</b> <small>${S.cfg.local?'Fully local: not loaded':'Click to load'}</small>`}</div>`}).join(''):'';
 
 /* ---------- navigation ---------- */
 const it=(a,i,l,on,x='',t='',dg='',ed='')=>`<div class="it${on?' on':''}" data-a="${E(a)}" title="${E(t||l)}"${dg?` draggable="true" data-dg="dm" data-k="${E(dg)}"`:''}><b>${i}</b><span>${E(l)}</span>${x?`<small>${x}</small>`:''}</div>`;
@@ -674,7 +677,7 @@ function act(a){const i=a.indexOf(':'),x=i<0?a:a.slice(0,i),y=a.slice(i+1);if(![
  else if(x=='ix'){const X=S.insX;if(X&&Object.hasOwn(X,y)){X[y]=Math.min(100,X[y]+10);refresh()}}else if(x=='rq'){const e=$('#rqh'),b=$('#rqb');if(e){e.classList.toggle('on');if(b)b.textContent=e.classList.contains('on')?'Collapse':'Expand'}}else if(x=='lg'){const e=$('#lg-'+y);if(e){e.hidden=!e.hidden;const b=$('[data-a="lg:'+y+'"]');b&&b.setAttribute('aria-expanded',!e.hidden)}}else if(x=='me'){const[w,i]=y.split(':');useMe(w,i)}else if(x=='dsr')qsearch(y);else if(x=='th')setTheme(y);else if(x=='note'){const c=S.cur.c,n=c&&S.notes[c.uid];if(n)mod(`<h3>Your note about ${E(c.name)}</h3><div class="nt">${E(n)}</div>`)}else if(x=='dp'){const p=$('[data-t="'+y+'"]'),v=dparse($('#'+y).value);if(v)p.value=v;try{p.showPicker()}catch{p.click()}}else if(x=='acc')switchAcct(+y);else if(x=='addz'||x=='addf'){const i=document.createElement('input');i.type='file';i.multiple=true;if(x=='addz')i.accept='.zip,application/zip';else i.webkitdirectory=true;i.onchange=async()=>{const fs=[...i.files];if(!fs.length)return;busy('Reading…');await tick();addData(x=='addz'?await zipLists(fs):[fs.map(f=>[f.webkitRelativePath||f.name,f])])};i.click()}else if(x=='dmx'){S.dmN=(S.dmN||400)+400;side()}else if(x=='rlx'){S.rlN=(S.rlN||300)+300;relList()}else if(x=='jm')jumpTo(dt(y+'-01'));else if(x=='jd'){const v=dparse($('#jd').value);v?jumpTo(dt(v)):toast('Enter a date as dd/mm/yyyy')}}
 document.addEventListener('click',e=>{const t=e.target;const ci=t.closest('.ci');hideCm();if(ci){const f=S.cmf[+ci.dataset.i];f&&f();return}
  if(!t.closest('#sp,[data-a="set"]'))$('#sp').style.display='none';if(t.closest('#lb')){const b=t.closest('[data-a]');if(b)act(b.dataset.a);else if(t.tagName=='IMG'){if(LB&&!LB.moved)lbZoom(e)}else if((t.id=='lb'||t.classList.contains('lbs'))&&!(LB&&LB.moved))lbClose();return}if(t.id=='modal'){act('x');return}if(t.closest('.sp')){t.closest('.sp').classList.toggle('on');return}
- const at=t.closest('.att');if(at){if(at.querySelector('img,video')){lbShow(at);return}if(S.cfg.local)return toast('Fully local is on. Attachments are not loaded.');const u=at.dataset.u,vd=VID_RE.test(u);if(at.dataset.fb){window.open(u,'_blank','noopener,noreferrer');return}if(IMG_RE.test(u)||vd){if(at.dataset.busy)return;at.dataset.busy=1;const sm=at.querySelector('small');sm.textContent='Loading\u2026';sm.style.color='';const done=el=>{delete at.dataset.busy;at.innerHTML='';at.classList.toggle('vid',vd);at.append(el)},fail=m=>{delete at.dataset.busy;sm.textContent=m;sm.style.color='var(--rd)'};if(vd){const v=document.createElement('video');v.preload='metadata';v.muted=true;v.playsInline=true;v.onloadedmetadata=()=>done(v);v.onerror=()=>{at.dataset.fb=1;fail('Could not play this video here. Click to open it in a new tab.')};v.src=u+'#t=0.001'}else{const im=new Image();im.alt='attachment';im.onload=()=>done(im);im.onerror=()=>fail('Could not load this attachment. Click to retry.');im.src=u}}else window.open(u,'_blank','noopener,noreferrer');return}
+ const at=t.closest('.att');if(at){if(at.querySelector('img,video')){lbShow(at);return}if(S.cfg.local)return toast('Fully local is on. Attachments are not loaded.');const u=at.dataset.u,vd=VID_RE.test(u);if(at.dataset.fb){window.open(u,'_blank','noopener,noreferrer');return}if(IMG_RE.test(u)||vd){if(at.dataset.busy)return;at.dataset.busy=1;const sm=at.querySelector('small');sm.textContent='Loading\u2026';sm.style.color='';const done=el=>{delete at.dataset.busy;at.innerHTML='';at.classList.toggle('vid',vd);at.append(el)},fail=m=>{delete at.dataset.busy;sm.textContent=m;sm.style.color='var(--rd)'};if(vd){const v=document.createElement('video');v.preload='metadata';v.muted=true;v.playsInline=true;v.onloadedmetadata=()=>done(v);v.onerror=()=>{at.dataset.fb=1;fail('Could not play this video here. Click to open it in a new tab.')};v.src=aU(u)+'#t=0.001'}else{const im=new Image();im.alt='attachment';im.onload=()=>done(im);im.onerror=()=>fail('Could not load this attachment. Click to retry.');im.src=aU(u)}}else window.open(u,'_blank','noopener,noreferrer');return}
  const a=t.closest('[data-a]');if(a&&a.dataset.a)act(a.dataset.a)});
 document.addEventListener('change',e=>{const i=e.target.id,c=e.target.checked;if(i=='sts'){stList();return}if(i=='po'||i=='pdm'){const f=S.ppf;if(i=='po')f.o=e.target.value;else f.dm=c;S.ppN=200;pList();return}if(i=='dgap'){S.dmiGap=+e.target.value;refresh();return}if(i=='isv'||i=='icn'||i=='iyr'||i=='ihw'||i=='iau'){const I=S.ins||(S.ins={sv:'',cn:''});if(i=='isv'){I.sv=e.target.value;I.cn=''}else if(i=='icn')I.cn=e.target.value;else if(i=='iau')I.au=e.target.value;else if(i=='iyr')I.year=+e.target.value;else I.hw=c;refresh();return}if(i=='cb'||i=='cl'||i=='tz')setTimeout(save);if(i=='colp'){save();rail();return}
  if(i=='cb'){S.cfg.blur=c;document.body.classList.toggle('blur',c)}else if(i=='cl'){S.cfg.local=c;document.querySelectorAll('.att:not(:has(img)) small').forEach(s=>s.textContent=c?'Fully local: not loaded':'Click to load')}else if(i=='tz')applyTz(e.target);else if(i=='hc'){S.cfg.h12=e.target.value=='12';save();refresh()}else if(i=='ss'||i=='sd'){S.pref.sort[i=='ss'?'srv':'dm']=e.target.value;save();rail();side()}else if(i=='dl'||i=='hv'){S.cfg[i=='dl'?'del':'hvc']=c;save();const cc=S.nav.v=='ch'&&S.ch.get(S.nav.ch);if(i=='hv'&&c&&cc&&cc.vcx)go({r:cc.srv,v:'srv'});else{const sn=snap(),mo=sn&&sn.k!=null?S.cur.list[sn.k]:null;go({...S.nav,k:undefined,_keep:1});if(mo){const k=S.cur.list.indexOf(mo);if(k>=0){S.rs={k,o:sn.o};fixScroll(S.rs)}}}}else if(i=='ns'){if(S.demo){e.target.checked=true;return}S.nosave=c;if(c){wipe();toast('Nothing will be saved, and saved data was cleared')}else{save();toast('Saving enabled')}}else if(i=='ho'){S.cfg.hoth=c;save();S.km=null;S.aum=null;S.sdirty=1;refresh()}else if(i=='rt')relList()});
@@ -708,13 +711,14 @@ function starsView(){const f=S.stf||(S.stf={q:'',o:'mo'}),L=starsFiltered();S.st
 function stList(){const f=S.stf||(S.stf={q:'',o:'mo'}),qe=$('#stq'),se=$('#sts');if(qe)f.q=qe.value;if(se)f.o=se.value;if(S.nav.v!='stars'||!S.cur.stars)return;
  const L=starsFiltered();S.stl=L;S.cur.list=L;win(null);const sb=document.querySelector('#top .sub');if(sb){const t=starSub(L.length,starred().length);sb.textContent=t;sb.title=t}expSync()}
 /* ---- attachment viewer ---- */
+const aU=u=>{if(!S.demoA)return u;const n=String(u).split('?')[0].split('/').pop();return S.demoA[n]||u};
 const IMG_RE=/\.(png|jpe?g|gif|webp)(\?|$)/i,VID_RE=/\.(mp4|webm|mov|m4v|ogv)(\?|$)/i;let LB=null;
 $('#lb').innerHTML=`<div class="lbs"></div><div class="lbt"><div class="lbu" id="lbu"></div><div class="lbr"><div class="lbg"><button id="lbz" data-a="lbz" title="Zoom in" aria-label="Zoom in">${ico('zin')}</button><button data-a="lbc" title="Copy media link" aria-label="Copy media link">${ico('link')}</button><button data-a="lbo" title="Open in browser" aria-label="Open in browser">${ico('ext')}</button></div><button class="lbx" id="lbx" data-a="lbx" title="Close (Esc)" aria-label="Close">${ico('x')}</button></div></div>`;
 function lbShow(at){const u=at.dataset.u,t=+at.dataset.t,au=at.dataset.au,nm=au?uname(au):S.U.global_name||S.U.username||'You',vid=!!at.querySelector('video'),st=$('#lb .lbs');
  LB={u,n:at.dataset.n||'attachment',vid,z:false,from:document.activeElement};
  $('#lbu').innerHTML=(au?av(S.cu.get(au)?.av,nm):av(S.blob.avatar,nm,'',acol()))+`<div><b>${E(nm)}</b>${t?`<small>${DT(t)}</small>`:''}</div>`;
  let m;if(vid){m=document.createElement('video');m.controls=true;m.autoplay=true;m.playsInline=true}else{m=new Image();m.alt=LB.n}
- m.src=u;st.classList.remove('z','pan');st.replaceChildren(m);$('#lbz').disabled=vid;lbZoomUI();$('#lb').hidden=false;$('#lbx').focus({preventScroll:true})}
+ m.src=aU(u);st.classList.remove('z','pan');st.replaceChildren(m);$('#lbz').disabled=vid;lbZoomUI();$('#lb').hidden=false;$('#lbx').focus({preventScroll:true})}
 function lbClose(){const lb=$('#lb');if(lb.hidden)return;const v=lb.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}lb.querySelector('.lbs').replaceChildren();lb.hidden=true;const f=LB&&LB.from;LB=null;if(f&&f.isConnected&&f.focus)f.focus({preventScroll:true})}
 function lbZoomUI(){const b=$('#lbz'),on=!!(LB&&LB.z),l=on?'Zoom out':'Zoom in';b.innerHTML=ico(on?'zout':'zin');b.title=l;b.setAttribute('aria-label',l)}
 function lbZoom(e){if(!LB||LB.vid)return;const st=$('#lb .lbs'),im=st.firstElementChild;if(!im)return;
@@ -723,7 +727,7 @@ function lbZoom(e){if(!LB||LB.vid)return;const st=$('#lb .lbs'),im=st.firstEleme
   im.style.width=w+'px';st.classList.add('z');LB.z=true;const n=im.getBoundingClientRect(),sr=st.getBoundingClientRect(),px=e?e.clientX:sr.left+sr.width/2,py=e?e.clientY:sr.top+sr.height/2;
   st.scrollLeft+=n.left+fx*n.width-px;st.scrollTop+=n.top+fy*n.height-py}
  lbZoomUI()}
-const lbBrowse=()=>{if(LB)window.open(LB.u,'_blank','noopener,noreferrer')},lbCopy=()=>{if(LB)cpy(LB.u)};
+const lbBrowse=()=>{if(LB)window.open(aU(LB.u),'_blank','noopener,noreferrer')},lbCopy=()=>{if(LB)cpy(LB.u)};
 (()=>{const st=$('#lb .lbs');let d=null; /* drag to pan while zoomed */
  st.addEventListener('pointerdown',e=>{if(!LB||!LB.z||e.pointerType!='mouse'||e.button!==0||e.target.tagName!='IMG')return;d={x:e.clientX,y:e.clientY,l:st.scrollLeft,t:st.scrollTop,m:0};st.classList.add('pan')});
  st.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.abs(dx)+Math.abs(dy)>3)d.m=1;st.scrollLeft=d.l-dx;st.scrollTop=d.t-dy});
@@ -816,26 +820,609 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('#cm,#modal,#sp,
  S.cmf=[];const m=$('#cm');m.innerHTML=L.map(x=>x=='sep'?'<div class="csep"></div>':`<div class="ci" data-i="${S.cmf.push(x[1])-1}">${E(x[0])}</div>`).join('');m.style.display='block';m.style.left=Math.max(4,Math.min(e.clientX,innerWidth-m.offsetWidth-8))+'px';m.style.top=Math.max(4,Math.min(e.clientY,innerHeight-m.offsetHeight-8))+'px'});
 addEventListener('blur',hideCm);addEventListener('resize',hideCm);document.addEventListener('wheel',hideCm,{passive:true});
 
-async function demo(){S.nosave=true;S.demo=true;prog(.05,'Building demo package…');
- const Fl=t=>({size:t.length,text:async()=>t,stream:async()=>new Response(t).body}),L=[],add=(p,o)=>L.push([p,Fl(typeof o=='string'?o:JSON.stringify(o))]);
- const img=(t,bg,circ)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle=bg;if(circ){x.beginPath();x.arc(64,64,64,0,7);x.fill()}else x.fillRect(0,0,128,128);x.fillStyle='#fff';x.font='bold 64px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,64,70);return new Promise(r=>c.toBlob(r))};
- const me='100000000000000001',G1='200000000000000001',G2='200000000000000002',U1='300000000000000001',U2='300000000000000002',E1='400000000000000001',E2='400000000000000002',C1='600000000000000001',C2='600000000000000002',C3='700000000000000001',D1='800000000000000001',D2='800000000000000002';
- let sd=7,id=1000000000000000000n;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,pd=n=>String(n).padStart(2,'0'),ts=d=>`${d.getUTCFullYear()}/${pd(d.getUTCMonth()+1)}/${pd(d.getUTCDate())} ${pd(d.getUTCHours())}:${pd(d.getUTCMinutes())}:${pd(d.getUTCSeconds())}`;
- const gen=(n,start,tx,att)=>{const o=[];let t=Date.parse(start);for(let i=0;i<n;i++){t+=Math.floor(rnd()*3e5*(rnd()<.12?500:1))+6e4;id+=7777777n;o.push({ID:String(id),Timestamp:ts(new Date(t)),Contents:tx[i%tx.length],Attachments:att&&i%att==0?'https://cdn.discordapp.com/attachments/1/2/demo-image.png':''})}return o};
- const T1=['Hello **world**! Welcome to the workshop.','check this `inline code` out','||spoiler|| the demo is ready',`<@${U1}> thanks for the review!`,`<:party:${E1}> release day <:cool:${E2}>`,'https://example.com is a useful reference','Meeting <t:1760000000:R>','> quote line\nand a reply','# Heading\nsome *italic* and __underlined__ text',`See <#${C2}> for the showcase`,'```js\nconsole.log("demo")\n```','~~old plan~~ new plan','Anyone around?','Working on the **new** feature today'],T2=['Look what I made!','Here is a screenshot','Version 2 is coming along','Feedback welcome :)'],T3=['Who wants to play tonight?','I will bring snacks','Count me in','Rematch next week?'],T4=['hey!','are we still on for friday?','sounds good','see you then <:party:'+E1+'>','thanks!'],T5=['lol','did you see that?','nope','ok, will do'];
- add('Account/user.json',{id:me,username:'demo_user',global_name:'Demo User',email:'demo.user@example.com',verified:true,phone:null,has_mobile:false,current_orbs_balance:120,ip:'203.0.113.42',notes:{[U1]:'Met at the 2024 game jam. Loves tabletop RPGs.\nBirthday in March.'},user_sessions:[{user_data:{creation_time:'2025-11-02T09:14:00.000000',approx_last_used_time:'2026-10-29T18:40:00.000000',expiration_time:'2027-01-30T09:14:00.000000',client_info:{ip:'203.0.113.42',os:'Windows',platform:'Discord Client'}}},{user_data:{creation_time:'2024-02-10T12:00:00.000000',approx_last_used_time:'2024-03-01T08:00:00.000000',expiration_time:'2024-05-10T12:00:00.000000',client_info:{ip:'198.51.100.7',os:'Android',platform:'Discord Android'}}}],emoji_Frecency:{emojis:{'🎉':{totalUses:42},'👍':{totalUses:31},party:{totalUses:12},'😂':{totalUses:9}}},relationships:[{id:U1,type:'FRIEND',user:{username:'alice',global_name:'Alice Example'}},{id:U2,type:'FRIEND',user:{username:'bobby',global_name:null}},{id:'300000000000000003',type:'BLOCKED',user:{username:'spammer',global_name:'Not A Real Person'}}]});
- add('Account/user_data_exports/discord_harvests/data_subject_access_requests.json',{generated_at:'2026-10-30T12:00:00.000000'});
- L.push(['Account/avatar.png',await img('D','#5865f2',1)],['Account/recent_avatars/1.png',await img('A','#eb459e',1)],['Account/recent_avatars/2.png',await img('B','#3ba55d',1)],[`Servers/${G1}/icon.png`,await img('W','#f0b232',1)],[`Servers/${G1}/emoji/${E1}.png`,await img('🎉','#ed4245')],[`Servers/${G1}/emoji/${E2}.png`,await img('😎','#3ba55d')]);
- add('Servers/index.json',{[G1]:'Demo Workshop',[G2]:'Board Game Night'});
- add(`Servers/${G1}/guild.json`,{roles:{'500000000000000001':{name:'Admin',position:2},'500000000000000002':{name:'Member',position:1}}});
- add(`Servers/${G1}/channels.json`,[{id:C1,name:'general',position:0},{id:C2,name:'show-and-tell',position:1},{id:'600000000000000003',name:'empty-channel',position:2}]);
- add(`Servers/${G1}/emoji.json`,[{name:'party',id:E1},{name:'cool',id:E2}]);add(`Servers/${G2}/guild.json`,{roles:{}});
- add('Messages/index.json',{[C1]:'general, Demo Workshop',[C2]:'show-and-tell, Demo Workshop',[C3]:'game-chat, Board Game Night',[D1]:'Direct Message with alice',[D2]:'Direct Message with bobby'});
- const ch=(cid,type,extra,n,start,tx,att)=>{add(`Messages/c${cid}/channel.json`,{type,...extra});add(`Messages/c${cid}/messages.json`,gen(n,start,tx,att))};
- ch(C1,'GUILD_TEXT',{name:'general',guild:{id:G1}},140,'2026-03-02T09:00:00Z',T1,17);ch(C2,'GUILD_TEXT',{name:'show-and-tell',guild:{id:G1}},40,'2026-05-10T15:00:00Z',T2,3);ch(C3,'GUILD_TEXT',{name:'game-chat',guild:{id:G2}},35,'2026-07-04T18:00:00Z',T3,0);
- ch(D1,'DM',{recipients:[me,U1]},60,'2026-04-01T20:00:00Z',T4,9);ch(D2,'DM',{recipients:[me,U2]},25,'2026-08-15T11:00:00Z',T5,0);
- add('Activity/analytics/events.json',Array.from({length:3000},(_,i)=>JSON.stringify({event_type:['app_opened','message_sent','voice_join'][i%3],timestamp:'2026-09-'+pd(1+i%28)+'T10:00:00Z',index:i})).join('\n'));add('Ads/traits.json',{settings_locale:'en-US',reg_country_code:'US',reg_region_code:'CA',age_group:'25-34'});add('Activity/empty.json','[]');add('Programs/empty-too.json','{}');add('Programs/demo-app.json',{note:'Fake demo file',items:[1,2,3]});
- await ingest(L);toast('Demo mode: all data is fake and nothing is saved')}
+/* ---------- demo: a made-up but consistent four-year package plus a capture, built in the browser ----------
+   Fixed seed, so it is the same every time. Times are generated in the viewer's own time zone, so the charts read naturally.
+   Attachments are drawn here too (S.demoA: file name -> blob URL), so the demo never contacts Discord.
+   DEMO_SPR is the demo's 16×16 pixel art: one character per pixel, '.' is transparent, the letters are colours from DEMO_PAL. */
+const DEMO_PAL={o:'#e8892b',d:'#b85f17',h:'#f2a7b5',K:'#1e1f22',W:'#ffffff',w:'#f6e3c6',n:'#e36b8a',s:'#aab2bd',S:'#6b7380',g:'#4caf50',m:'#c0392b',b:'#3b5bdb',y:'#f1c40f',L:'#ffe066',D:'#333333',R:'#d64545',i:'#f4f4f4',x:'#6d6d6d',a:'#2b6cb0',c:'#c68e5a',C:'#e0b07a',O:'#2d2d3a',v:'#9b59b6',V:'#d6a2e8',e:'#3e9b4f',E:'#6fcf73',u:'#c0643a',U:'#e07b4c',r:'#ed4245',z:'#5c1a1d',l:'#4fc3f7',j:'#b3e5fc',q:'#0288d1'};
+const DEMO_SPR={
+ cat:`
+  ................
+  ..o..........o..
+  ..oo........oo..
+  ..oho......oho..
+  ..oooooooooooo..
+  .oooddoooooddoo.
+  .oooooooooooooo.
+  .ooKKooooooKKoo.
+  .ooKWooooooKWoo.
+  .oooooowwoooooo.
+  .ooooownnwooooo.
+  ..oowwwwwwwwoo..
+  ...oowwwwwwoo...
+  ....oooooooo....
+  ...oo......oo...
+  ................`,
+ frog:`
+  ................
+  ....ssssssss....
+  ...ssSSSSSSss...
+  ...sSssssssSs...
+  ..gggggggggggg..
+  .gWWKggggggWWKg.
+  .gWWKggggggWWKg.
+  .gggggggggggggg.
+  .ggmmmmmmmmmmgg.
+  ..gggggggggggg..
+  ...ggbbbbbbgg...
+  ..gg.bbyybb.gg..
+  ..g..bbbbbb..g..
+  .....gg..gg.....
+  ....ggg..ggg....
+  ................`,
+ lighthouse:`
+  ......LLLL......
+  .....LLLLLL.....
+  ......DDDD......
+  .....DLLLLD.....
+  ......RRRR......
+  ......RRRR......
+  ......iiii......
+  ......iiii......
+  .....RRRRRR.....
+  .....RRRRRR.....
+  .....iiiiii.....
+  .....iiiiii.....
+  ....RRRRRRRR....
+  ....RRRRRRRR....
+  aaaaxxxxxxxxaaaa
+  aaaaaaaaaaaaaaaa`,
+ potion:`
+  ................
+  ......cccc......
+  ......CCCC......
+  .......OO.......
+  ......O..O......
+  .....O.WW.O.....
+  ....O......O....
+  ...OvvvvvvvvO...
+  ..OvVvvvvvvvvO..
+  ..OvvvvvvVvvvO..
+  ..OvvvvvvvvvvO..
+  ..OvvvvvVvvvvO..
+  ...OvvvvvvvvO...
+  ....OOOOOOOO....
+  ................
+  ................`,
+ cactus:`
+  ................
+  .......ee.......
+  ......eEee......
+  ......eEee..ee..
+  ..ee..eEee.eEe..
+  ..eEe.eEee.eEe..
+  ..eEe.eEeeeeEe..
+  ..eEeeeEeeeeee..
+  ...eeeeeEee.....
+  ......eEee......
+  ......eEee......
+  ....uuuuuuuu....
+  ....UUUUUUUU....
+  .....uuuuuu.....
+  .....uuuuuu.....
+  ................`,
+ heart:`
+  ................
+  ................
+  ..zzz.....zzz...
+  .zrrrz...zrrrz..
+  zrWrrrz.zrrrrrz.
+  zrWrrrrzrrrrrrz.
+  zrrrrrrrrrrrrrz.
+  .zrrrrrrrrrrrz..
+  ..zrrrrrrrrrz...
+  ...zrrrrrrrz....
+  ....zrrrrrz.....
+  .....zrrrz......
+  ......zrz.......
+  .......z........
+  ................
+  ................`,
+ slime:`
+  ................
+  ................
+  ................
+  ......llll......
+  ....lljjllll....
+  ...lljWjlllll...
+  ..llljjlllllll..
+  ..llllllllllll..
+  .lllKllllllKlll.
+  .lllKllllllKlll.
+  .llllllKKllllll.
+  .llllllllllllll.
+  ..qqqqqqqqqqqq..
+  ................
+  ................
+  ................`};
+const dRows=k=>DEMO_SPR[k].trim().split('\n').map(r=>r.trim()),dSpr=(x,k,X,Y,s)=>dRows(k).forEach((r,j)=>{for(let i=0;i<16;i++){const c=DEMO_PAL[r[i]];if(c){x.fillStyle=c;x.fillRect(X+i*s,Y+j*s,s,s)}}});
+/* a sprite with its visible pixels centred on (cx,cy) */
+const dSprC=(x,k,cx,cy,s)=>{let a=16,b=16,c=-1,e=-1;dRows(k).forEach((r,j)=>{for(let i=0;i<16;i++)if(DEMO_PAL[r[i]]){a=Math.min(a,i);c=Math.max(c,i);b=Math.min(b,j);e=Math.max(e,j)}});dSpr(x,k,Math.round(cx-(a+c+1)*s/2),Math.round(cy-(b+e+1)*s/2),s)};
+/* Mulberry32: tiny seeded random number generator */
+const dRng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const dBlob=(c,jpg)=>new Promise(r=>c.toBlob(r,jpg?'image/jpeg':'image/png',.86));
+/* avatars, emoji and icons: a sprite or a letter on a colored square or circle */
+function dIcon(k,bg,circ,sz=128){const c=document.createElement('canvas');c.width=c.height=sz;const x=c.getContext('2d');x.fillStyle=bg;if(circ){x.beginPath();x.arc(sz/2,sz/2,sz/2,0,7);x.fill()}else if(bg!='none')x.fillRect(0,0,sz,sz);
+ if(DEMO_SPR[k])dSprC(x,k,sz/2,sz/2,Math.floor(sz*(circ?.66:.9)/16));else{x.fillStyle='#fff';x.font=`bold ${Math.round(sz*(k.length>1?.42:.5))}px sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(k,sz/2,sz*.54)}return dBlob(c)}
+/* attachment pictures: pixel art, or a few made-up "photos" (sunset, snow, game table, game screenshot) */
+function dArt(kind,v){const r=dRng(97+v*131+kind.length*7),ph=!DEMO_SPR[kind],c=document.createElement('canvas'),W=c.width=ph?640:320,H=c.height=ph?480:320,x=c.getContext('2d'),G=(a,b)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,b);return g},rect=(f,X,Y,w,h)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)},txt=(t,X,Y,f,col,al='left')=>{x.font=f;x.fillStyle=col;x.textAlign=al;x.fillText(t,X,Y)};
+ if(!ph){rect(['#2b2d42','#3d348b','#1b4332','#5c3d2e','#22333b'][(v+kind.length)%5],0,0,W,H);x.fillStyle='rgba(255,255,255,.05)';for(let i=0;i<16;i++)for(let j=0;j<16;j++)if((i+j)%2)x.fillRect(i*20,j*20,20,20);dSprC(x,kind,W/2,H/2,18)}
+ else if(kind=='sunset'){x.fillStyle=G(['#2d1b69','#1d3557','#3a0ca3'][v%3],'#fcbf49');x.fillRect(0,0,W,H);x.fillStyle='#ffe8a3';x.beginPath();x.arc(W*(.3+.4*r()),H*.6,58,0,7);x.fill();
+  for(const[col,y0,a]of[['#3d2c4f',.66,34],['#241a33',.77,26],['#140f1f',.88,18]]){const ph0=r()*9;x.fillStyle=col;x.beginPath();x.moveTo(0,H);for(let i=0;i<=W;i+=16)x.lineTo(i,H*y0+Math.sin(i/80+ph0)*a+Math.sin(i/23+ph0)*a/4);x.lineTo(W,H);x.fill()}
+  x.strokeStyle='#140f1f';x.lineWidth=2;for(let i=0;i<5;i++){const bx=W*(.15+.7*r()),by=H*(.15+.25*r());x.beginPath();x.moveTo(bx-8,by);x.quadraticCurveTo(bx-4,by-5,bx,by);x.quadraticCurveTo(bx+4,by-5,bx+8,by);x.stroke()}}
+ else if(kind=='snow'){x.fillStyle=G('#8aa1b8','#e4ebf1');x.fillRect(0,0,W,H);rect('#f4f7fa',0,H*.8,W,H*.2);for(let i=0;i<6;i++){const hx=i*112+r()*30,hw=80+r()*20,hh=70+r()*40,hy=H*.8-hh;rect(['#5b4a5e','#4a5a6b','#6b4f3f'][i%3],hx,hy,hw,hh);x.fillStyle='#f4f7fa';x.beginPath();x.moveTo(hx-8,hy);x.lineTo(hx+hw/2,hy-38);x.lineTo(hx+hw+8,hy);x.fill();rect('#ffd86b',hx+hw*.3,hy+hh*.35,14,16);rect('#ffd86b',hx+hw*.6,hy+hh*.35,14,16)}
+  x.fillStyle='#fff';for(let i=0;i<420;i++){x.globalAlpha=.5+r()*.5;x.beginPath();x.arc(r()*W,r()*H,.8+r()*2.4,0,7);x.fill()}x.globalAlpha=1}
+ else if(kind=='table'){rect('#2d6a4f',0,0,W,H);for(let i=0;i<900;i++){x.fillStyle=`rgba(0,0,0,${r()*.08})`;x.fillRect(r()*W,r()*H,2,2)}rect('#e9d8a6',70,50,400,380);x.strokeStyle='#bc9f6b';x.lineWidth=2;for(let i=1;i<8;i++){x.beginPath();x.moveTo(70+i*50,50);x.lineTo(70+i*50,430);x.stroke();x.beginPath();x.moveTo(70,50+i*47.5);x.lineTo(470,50+i*47.5);x.stroke()}
+  for(let i=0;i<24;i++)rect(['#e63946','#457b9d','#f4a261','#2a9d8f','#e9c46a'][i%5],80+r()*370,60+r()*350,18,18);
+  for(let i=0;i<4;i++){x.save();x.translate(530+r()*40,80+i*90);x.rotate((r()-.5)*.5);rect('#fdfcf7',-34,-44,68,88);rect(['#264653','#e76f51','#2a9d8f','#9d4edd'][i],-28,-38,56,40);x.restore()}
+  for(const[dx,dy,n]of[[520,420,5],[590,400,3]]){rect('#fff',dx-20,dy-20,40,40);x.fillStyle='#222';const P={1:[[0,0]],3:[[-10,-10],[0,0],[10,10]],5:[[-10,-10],[10,-10],[0,0],[-10,10],[10,10]]}[n];for(const[a,b]of P){x.beginPath();x.arc(dx+a,dy+b,3.5,0,7);x.fill()}}}
+ else if(kind=='game'){x.fillStyle=G('#74c0fc','#d0ebff');x.fillRect(0,0,W,H);x.fillStyle='#fff';for(let i=0;i<4;i++){const cx=r()*W,cy=40+r()*120;for(const[a,b,s]of[[0,0,26],[24,-8,30],[50,0,24]]){x.beginPath();x.arc(cx+a,cy+b,s,0,7);x.fill()}}
+  rect('#8d5524',0,H-70,W,70);rect('#55a630',0,H-70,W,14);for(const[px,py,pw]of[[80,300,140],[300,230,120],[470,320,130]]){rect('#8d5524',px,py,pw,22);rect('#55a630',px,py,pw,8)}
+  x.fillStyle='#ffd43b';for(const[a,b]of[[120,270],[150,270],[340,200],[370,200],[510,290]]){x.beginPath();x.arc(a,b,9,0,7);x.fill()}dSpr(x,v%2?'slime':'frog',320,H-70-64,4);
+  txt('SCORE '+String(1200+v*850).padStart(6,'0'),20,36,'bold 22px monospace','#1e1f22');txt('LV '+(v+1),W-20,36,'bold 22px monospace','#1e1f22','right')}
+ return dBlob(c,ph)}
+async function demo(){if(S.demo)return;S.nosave=true;S.demo=true;S.cfg.del=1;prog(.05,'Building demo package…');
+ const R=dRng(20231216),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pk=a=>a[Math.floor(R()*a.length)],pr=p=>R()<p;
+ const T=(y,m,d,h=12,mi=0)=>new Date(y,m-1,d,h,mi).getTime(),EP=1420070400000n,DAY=864e5;let inc=0;const sf=t=>String(BigInt(Math.floor(t))-EP<<22n|BigInt(inc++&4095));
+ const iso=t=>new Date(t).toISOString(),p2=n=>String(n).padStart(2,'0'),pts=t=>{const d=new Date(t);return`${d.getUTCFullYear()}-${p2(d.getUTCMonth()+1)}-${p2(d.getUTCDate())} ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}:${p2(d.getUTCSeconds())}`};
+ /* people */
+ const ME=sf(T(2019,4,12,15)),U={},us=(k,n,h,t,o={})=>U[k]={k,n,h,id:sf(t),...o};
+ us('maya','Maya','maya.lin',T(2018,9,2),{c:'#eb459e',spr:'cat'});us('theo','Theo','theo.k',T(2020,1,20),{c:'#f0b232'});us('jun','Jun','junbug',T(2021,3,5),{c:'#3ba55d',spr:'slime'});us('priya','Priya','priyapixels',T(2022,6,9),{c:'#9b59b6',spr:'potion'});
+ us('kai','Kai','kai_draws',T(2022,2,2),{c:'#00a8fc'});us('nova','Nova','nova.wav',T(2021,8,8),{c:'#e67e22'});us('lena','Lena','lena.makes',T(2023,7,1),{c:'#1abc9c'});us('bea','Bea','beatrix',T(2019,11,30),{c:'#e91e63'});us('oskar','Oskar','oskarr',T(2020,5,5),{c:'#607d8b'});
+ us('bot','Dice Bot','dicebot',T(2017,8,8),{c:'#5865f2',bot:1});us('spam','Free Nitro Gift','nitro_gift_4u',T(2025,2,10),{c:'#ed4245'});
+ /* servers, channels, DMs */
+ const G={},gs=(k,n,t,chs,o={})=>{const g=G[k]={k,n,t,id:sf(t),ch:{},...o};chs.forEach((c,i)=>g.ch[c]=sf(t+(i+1)*6e4));return g};
+ gs('pw','Pixel Workshop',T(2023,1,3,20,10),['general','daily-pixel','showcase','resources','Hangout'],{own:1});gs('bg','Board Game Night',T(2021,5,1),['general','game-night','lfg','Game Table']);gs('gj','Indie Game Jam',T(2020,2,1),['jam-chat','devlog','Jam VC']);gs('ra','Retro Arcade',T(2019,8,1),['retro-chat']);gs('lo','Lofi Lounge',T(2022,4,1),[]);
+ const JN={pw:[[T(2023,1,3,20,10),null]],bg:[[T(2023,3,4,19,2),null]],gj:[[T(2023,6,10,14,30),T(2024,2,20,22,5)],[T(2025,6,2,18,40),null]],ra:[[T(2022,11,5,21),T(2023,9,18,23,10)]],lo:[[T(2024,3,2,1,30),T(2024,3,9,10)]]},inG=(k,t)=>JN[k].some(([a,b])=>t>=a&&(b==null||t<b));
+ const DM={maya:sf(T(2021,6,1)),theo:sf(T(2023,3,5)),jun:sf(T(2023,6,12)),priya:sf(T(2024,9,3))},GRP=sf(T(2024,1,12,21)),MJ={maya:T(2023,1,4),kai:T(2023,2,10),nova:T(2023,5,2),lena:T(2023,8,20),priya:T(2024,8,28)};
+ const EMO={};for(const[n,s]of[['pixelheart','heart'],['biscuit','cat'],['froggy','frog'],['slimey','slime'],['gg','GG']])EMO[n]={id:sf(T(2023,1,4,10)),s};const emo=n=>`<:${n}:${EMO[n].id}>`;
+ const START=T(2023,1,1,0),END=T(2026,12,14,0);
+ const X=[{k:'dm_maya',dm:'maya',w:8,cap:1},{k:'dm_theo',dm:'theo',w:2.6,from:T(2023,3,5),cap:1},{k:'dm_jun',dm:'jun',w:1.8,from:T(2023,6,12)},{k:'dm_priya',dm:'priya',w:1.8,from:T(2024,9,3)},{k:'grp',w:2.2,from:T(2024,1,12,22),cap:1,fix:['maya','theo','jun']},
+  {k:'pw_general',g:'pw',c:'general',w:5,cap:1,pool:['maya','kai','nova','lena','priya']},{k:'pw_showcase',g:'pw',c:'showcase',w:1.3,pool:['kai','lena','priya','nova']},{k:'pw_daily',g:'pw',c:'daily-pixel',w:.5,pool:['kai','lena']},{k:'pw_resources',g:'pw',c:'resources',w:.6,pool:['kai','nova']},
+  {k:'bg_general',g:'bg',c:'general',w:3.5,cap:1,pool:['theo','bea','oskar','maya']},{k:'bg_night',g:'bg',c:'game-night',w:1.2,cap:1,pool:['theo','bea','oskar']},{k:'bg_lfg',g:'bg',c:'lfg',w:.7,pool:['bea','oskar','theo']},
+  {k:'gj_chat',g:'gj',c:'jam-chat',w:1.6,pool:['jun','nova','kai']},{k:'gj_devlog',g:'gj',c:'devlog',w:.7,pool:['jun','nova']},{k:'ra',g:'ra',c:'retro-chat',w:2.5,pool:['oskar','kai','bea']}];
+ const XK=Object.fromEntries(X.map(x=>[x.k,x])),cidOf=x=>x.dm?DM[x.dm]:x.k=='grp'?GRP:G[x.g].ch[x.c],avail=(x,t)=>t>=(x.from||START)&&(!x.g||inG(x.g,t));
+ /* what people say: "@context" starts a context, "~" separates conversations; m = you, a/b/c = the others, z = Dice Bot.
+    {i:kind} attaches a picture, {+emoji} adds a reaction, ^ makes it a reply to your last message, {pin} pins it, {pinsys} pins it with a system message, {ed} marks it edited */
+ const SCR=`@dm_maya
+m are you awake
+a unfortunately
+a biscuit knocked my mug off the desk at 6am
+m 😭 the audacity
+a {i:cat}
+a he shows no remorse
+m he's perfect {e}
+~
+a {f} tonight?
+m always yes
+m {t}?
+a {t} works, i'll grab the good table
+m 🙏
+~
+m did you finish the show
+a ONE episode left
+m don't text me until you do
+a ok but ||the lighthouse keeper was the ghost|| right??
+m MAYA
+a sorry sorry 😂 {ed}
+~
+a look what i found at the market
+a {i:cactus}
+m is that a tiny cactus
+a his name is Gerald
+m hi Gerald {+🌵}
+~
+m made you something
+m {i:cat} {+❤️}
+a STOP
+a ^that's biscuit!!
+a can i make it my pfp
+m obviously
+~
+a how did the interview go
+m i think good?
+m they asked about the pixel stuff, actually seemed interested
+a told you {u}
+~
+m ok be honest
+m is it weird to bring {g} to a birthday party
+a it's weird if you DON'T
+m valid
+~
+a call later?
+m yeah after {t}
+a 👍
+~
+m it's snowing!!
+m {i:snow}
+a nooo it's just rain here
+a send some
+~
+a reminder that you owe me {f}
+m i know i know
+m {d}?
+a {d}. no excuses
+~
+m good morning
+a morning ☕
+m today is a {u} kind of day
+a same honestly
+~
+a {fw:PSA: the bakery on 5th does half price croissants after 6pm}
+a thought you'd want to know
+m on my way
+~
+a did you see this {L}
+m lmao
+m sending it to theo
+~
+m {i:sunset}
+m walked home the long way
+a ^gorgeous {+😍}
+~
+a are you coming to theo's on {d}
+m yes! bringing {g}
+a he's going to lose again
+m he's going to lose again {e}
+~
+m what are you doing for dinner
+a {f} probably
+m same
+m we should just get it together
+a omw
+@dm_theo
+a {st:Wave}
+a you around this week?
+m {d} works
+a perfect, bringing {g}
+~
+a ok rules question
+a in {g} can you trade before rolling
+m no, after
+a i KNEW it
+a telling bea immediately
+~
+m bringing {g} on {d}
+a perfect
+a i'll bring snacks
+m the good chips please
+~
+a {i:table}
+a new sleeves arrived
+m ooh fancy
+m those look great {+🔥}
+~
+m rematch?
+a always
+a {d} {t}?
+m 👍
+~
+a you won't believe what oskar did last night
+m was it the {g} thing again
+a it was the {g} thing again
+m 💀
+~
+m did you get home ok
+a yep, thanks for hosting!
+a next one is at mine
+@dm_jun
+a the jump feels floaty
+m lower the gravity scale?
+a tried that
+a {i:game}
+m oh it's the coyote time, it's way too long
+a ahh that fixed it
+~
+m build is up https://itch.io/
+a playing now
+a found a bug on level {n}
+m of course you did 😂
+~
+a theme announced!!
+a "{p}"
+m oh that's fun
+m i'll do the art if you do the code
+a deal
+~
+m couldn't sleep, fixed the save system at 3am
+a legend
+a also please go to bed
+~
+a {i:game}
+a new enemy!
+m it looks so angry {e}
+a that's the point
+@dm_priya
+a hi! loved your piece in #showcase
+m thank you!! {e}
+a what palette was that
+m https://lospec.com/palette-list
+a ty!!
+~
+a commission question, do you do animated sprites
+m small ones, yes
+m {n} frames max for now
+a perfect
+~
+m {i:potion}
+m wip, the shading feels off
+a outline is too dark on the left side
+m oh you're right
+~
+a {i:slime}
+a first attempt at a walk cycle
+m that bounce 😭
+m so good
+@grp
+b session on {d}?
+a yes
+c can't, jam deadline
+b nooo
+m we can do the {d} after
+c ok that works
+~
+c {i:potion}
+c drew the potion we found last session
+a the cursed one??
+b respect
+~
+a who's bringing snacks
+m me, {f}
+b MVP
+~
+b who hosts this time
+a not it
+m not it
+c ...not it
+b 😤
+~
+m recap: we fought a mimic, lost a horse, gained a goat
+a the goat is the real hero
+b long live the goat {+🐐}
+@pw_general
+m draw-along tonight at {t} in Hangout
+a 👀
+b i'll be there
+~
+a {i:SPR}
+a first try at dithering
+m ^that gradient is so smooth
+b teach me
+~
+b what canvas size do you all use
+m usually 32x32 or 64x64
+a 16x16 gang
+m respect 😂
+~
+m new monthly theme: {p}
+a ooh
+b 🔥
+~
+a anyone have a good tool for animation
+m aseprite is worth every penny https://www.aseprite.org/
+b +1
+~
+m {i:SPR}
+m {p}
+a {e}
+b this is so good
+~
+b {i:SPR}
+b feedback welcome!
+m love the palette
+m maybe one more highlight on the top left?
+b ^oh yes, way better {ed}
+~
+a good morning pixel people
+m morning {e}
+@pw_showcase
+m {i:SPR}
+m {p}, {n} colors
+a {+pixelheart}
+~
+a {i:SPR}
+m love the colors {e}
+~
+b {i:SPR}
+b finally finished this one
+m it's beautiful
+@pw_daily
+m {i:SPR}
+m {p}
+@pw_resources
+m {L}
+m great palette list if you're starting out
+~
+a {L}
+m bookmarked
+@bg_general
+a game night {d}?
+m in
+b in
+c i'll bring {g}
+m 🙌
+~
+m !roll 2d6
+z {roll}
+m ok that's going to hurt
+~
+b {g} or {g}?
+m second one
+a second one
+c fine 😤
+~
+a final board
+a {i:table}
+m robbed
+b gg {e}
+~
+m anyone want to split a copy of {g}
+b me!
+~
+c who left a meeple in my coat
+m 👀
+a 👀
+@bg_night
+a tonight: {g} at {t}
+m see you there
+b 🎲
+~
+m thanks for coming everyone {e}
+a same time next week
+b {i:table}
+@bg_lfg
+m anyone up for {g} online?
+a me in 10
+~
+a need one more for {g}
+m i'm in
+@gj_chat
+a {n} hours left!!
+m send help
+b {u}
+~
+m {i:game}
+m title screen done
+a clean
+~
+a theme is "{p}"
+m 👀
+b oh no
+~
+m submitted with {n} minutes to spare
+a gg {e}
+@gj_devlog
+m devlog #{n}: added {p}
+m {i:game}
+~
+m devlog #{n}: fixed the jump, it's finally fun
+@ra
+a anyone still play {rg}
+m every weekend
+b high score {n}k
+~
+m {rg} tournament this {d}?
+a i'm in
+~
+m finally beat {rg} without continues
+a 👏`;
+ const SC={};for(const sec of SCR.split('@').slice(1)){const i=sec.indexOf('\n'),k=sec.slice(0,i).trim();SC[k]=sec.slice(i+1).split('\n~\n').map(b=>b.split('\n').filter(Boolean).map(l=>[l[0],l.slice(2)]))}
+ const GAMES=['Wingspan','Cascadia','Azul','Root','Spirit Island','Ticket to Ride','Codenames','Catan','Everdell','Brass: Birmingham','Splendor','Dune: Imperium','Heat','Ark Nova'],FOOD=['pizza','ramen','tacos','dumplings','curry','pho','burgers','sushi'],
+  THEME=['a lighthouse at night','a tiny dragon','a rainy street','a cozy café','a frog knight','a space cat','a mushroom house','a haunted library','a lazy sunday','a market stall','a snowy cabin','a deep sea diver','a potion shop','a sleepy fox'],
+  UE=['😂','🎉','👀','🔥','✨','💀','🥲','❤️','👍','😭','🙌','😤'],LINKS=['https://lospec.com/palette-list','https://www.aseprite.org/','https://itch.io/jams','https://boardgamegeek.com/boardgame/266192/wingspan','https://en.wikipedia.org/wiki/Pixel_art','https://github.com/','https://store.steampowered.com/','https://www.youtube.com/watch?v=dQw4w9WgXcQ'],
+  ST={cat:['a sleepy cat','biscuit, again','a cat in a scarf'],frog:['a frog knight','a frog on a lily pad','sir ribbit'],lighthouse:['a lighthouse at night','a stormy coast','the lighthouse keeper'],potion:['a potion shop','a love potion','a bottled galaxy'],cactus:['a desert friend','a cactus in a pot','a tiny succulent'],heart:['a pixel heart','an extra life','valentine vibes'],slime:['a happy slime','a slime friend','a blue blob']},RG=['Tetris','Pac-Man','Galaga','Street Fighter II','Metal Slug','Donkey Kong','Bomberman'],SPR=['cat','frog','lighthouse','potion','cactus','heart','slime'],PHOTO=new Set(['sunset','snow','table','game']);
+ /* generated data */
+ const PK={},CP={},OWN={},mine=[],ATT={},add=(o,k,v)=>(o[k]||(o[k]=[])).push(v);let nI=4012,nS=0;
+ let ls=null;const aName=k=>{if(k=='SPR')k=pk(SPR);if(ST[k])ls=k;const f=PHOTO.has(k)?`IMG_${nI++}.jpg`:`${k}_${++nS}.png`;ATT[f]=[k,ri(0,2)];return f},url=(c,id,f)=>`https://cdn.discordapp.com/attachments/${c}/${id}/${f}`;
+ const mkRx=(L,oth)=>{let a=L.map(e=>[e,ri(1,3)]);if(!a.length&&pr(.1)){a=[[pk(['😂','❤️','🔥','👀','pixelheart','😭','🎉']),ri(1,4)]];if(pr(.3))a.push([pk(['👍','✨','biscuit','💀']),ri(1,2)])}return a.length?a.map(([e,n])=>{const r=[EMO[e]?emo(e):e,n];if(oth&&pr(.5))r.push(1);return r}):null};
+ function emit(x,lines,t0,who,cid=cidOf(x)){let t=t0,prev=null,lastMine=null;ls=null;
+  for(let[sp,tx]of lines){t+=(sp===prev?ri(4,45):ri(15,170))*1e3;prev=sp;let rep=false;if(tx[0]=='^'){rep=true;tx=tx.slice(1)}const M={at:[],rx:[],pin:0,ps:0,ed:0,st:null,fw:null};
+   tx=tx.replace(/\{([^{}:]+)(?::([^}]*))?\}/g,(_,k,a)=>{if(k[0]=='+'){M.rx.push(k.slice(1));return''}if(k=='i'){M.at.push(aName(a));return''}if(k=='pin'){M.pin=1;return''}if(k=='pinsys'){M.ps=1;return''}if(k=='ed'){M.ed=1;return''}if(k=='st'){M.st=a;return''}if(k=='fw'){M.fw=a;return''}
+    return{g:()=>pk(GAMES),f:()=>pk(FOOD),t:()=>pk(['7','7:30','8','8:30','9']),d:()=>pk(['Friday','Saturday','Sunday','Thursday']),n:()=>ri(2,12),p:()=>ls?pk(ST[ls]):pk(THEME),u:()=>pk(UE),e:()=>emo(a||pk(['pixelheart','biscuit','froggy','slimey','gg'])),L:()=>pk(LINKS),rg:()=>pk(RG),
+     T:()=>`<t:${Math.floor(+a||(t+ri(1,3)*DAY)/1e3)}:F>`,'@m':()=>`<@${ME}>`,'@a':()=>`<@${who.a.id}>`,roll:()=>{const p=ri(1,6),q=ri(1,6);return`🎲 **Sam** rolled **${p+q}** (${p} + ${q})`}}[k]?.()??''}).replace(/\s{2,}/g,' ').trim();
+   const id=sf(t);
+   if(sp=='m'){add(PK,cid,{ID:id,Timestamp:pts(t),Contents:tx,Attachments:M.at.map(f=>url(cid,id,f)).join(' ')});mine.push({id,t,cid,len:tx.length,x});lastMine=id;
+    if(x.cap){const o={id},rx=mkRx(M.rx,0);if(rx)o.rx=rx;if(M.pin||M.ps)o.p=1;if(o.rx||o.p)add(OWN,cid,o);if(M.ps){t+=ri(20,90)*1e3;add(CP,cid,{id:sf(t),a:who.a.id,ty:6,r:id})}}}
+   else if(x.cap){const u=sp=='z'?U.bot:who[sp],o={id,a:u.id};if(tx)o.c=tx;if(M.at.length)o.at=M.at.map(f=>url(cid,id,f));if(M.st)o.st=[M.st];if(M.fw)o.fw={c:M.fw};if(!o.c&&!o.at&&!o.st&&!o.fw)continue;
+    if(lastMine&&(rep||pr(.05)))o.r=lastMine;const rx=mkRx(M.rx,1);if(rx)o.rx=rx;if(M.pin)o.p=1;if(M.ed)o.e=t+ri(30,300)*1e3;add(CP,cid,o)}}
+  return t}
+ const whoOf=(x,t)=>{if(x.dm)return{a:U[x.dm]};if(x.fix){const[a,b,c]=x.fix.map(k=>U[k]);return{a,b,c}}const p=x.pool.filter(k=>!(k in MJ)||x.g!='pw'||MJ[k]<=t).map(k=>U[k]);for(let i=p.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[p[i],p[j]]=[p[j],p[i]]}/* Fisher-Yates: a random sort comparator gives different results as the JIT warms up */if(!p.length)p.push(U.maya);return{a:p[0],b:p[1]||p[0],c:p[2]||p[0]}};
+ /* the timeline: busier in the evening, on weekends and in summer and December; a quiet month in May 2024 (moving house),
+    game jam weekends, and a 47-day daily-pixel streak in autumn 2025 */
+ const HW=[3,1.4,.6,.25,.1,.1,.2,.6,1.1,1.3,1.5,1.8,2.4,2.1,1.7,1.7,2.1,3,4,5.4,6.4,6.4,5.4,4.4],hour=we=>{const w=HW.map((v,h)=>we&&h>=9&&h<=17?v*1.7:v);let r=R()*w.reduce((a,b)=>a+b);for(let h=0;h<24;h++)if((r-=w[h])<0)return h;return 21};
+ const YB={2023:.8,2024:.92,2025:1,2026:1.05},WK=[1.15,.8,.85,.9,.95,1.2,1.3],MO=[.9,.85,.95,1,1,1.15,1.2,1.1,.95,1,1.05,1.15],JAM=[[2023,6,16],[2023,10,20],[2025,6,13],[2025,10,17],[2026,6,12]].map(([y,m,d])=>[T(y,m,d,0),T(y,m,d+3,0)]),QUIET=[T(2024,5,6,0),T(2024,5,30,0)],STK=[T(2025,10,1,0),T(2025,11,17,0)];
+ const pois=l=>{let k=0;const L=Math.exp(-l);let p=1;do{k++;p*=R()}while(p>L);return k-1},wpick=(a,w)=>{let r=R()*w.reduce((s,v)=>s+v,0);for(let i=0;i<a.length;i++)if((r-=w[i])<0)return a[i];return a[0]};
+ for(const d=new Date(START);d.getTime()<END;d.setDate(d.getDate()+1)){const t0=d.getTime(),dw=d.getDay(),we=dw==0||dw==6,jam=JAM.some(([a,b])=>t0>=a&&t0<b),stk=t0>=STK[0]&&t0<STK[1];
+  if(t0>=QUIET[0]&&t0<QUIET[1])continue;
+  if(stk){const k=Math.round((t0-STK[0])/DAY)+1,sp=pk(SPR);emit(XK.pw_daily,[['m',`day ${k}: ${pk(ST[sp])}`],['m',`{i:${sp}}`]],t0+ri(20,22)*36e5+ri(0,59)*6e4,{})}
+  const n=pr(jam?0:.2)?0:pois(2*YB[d.getFullYear()]*WK[dw]*MO[d.getMonth()]*(.7+R()*.6))+(jam?ri(5,9):0);
+  for(let i=0;i<n;i++){const ts=t0+hour(we)*36e5+ri(0,59)*6e4+ri(0,59)*1e3,av=X.filter(x=>avail(x,ts)&&!(stk&&x.k=='pw_daily'));if(!av.length)continue;
+   const x=wpick(av,av.map(x=>x.w*(jam&&x.g=='gj'?12:jam&&x.dm=='jun'?4:1)*((dw==5||dw==6)&&x.g=='bg'?2.2:1)));emit(x,pk(SC[x.k]),ts,whoOf(x,ts))}}
+ /* hand-placed moments: joins, pinned house rules, the December theme, and the conversation the demo opens on */
+ for(const[k,t]of Object.entries(MJ))add(CP,G.pw.ch.general,{id:sf(t),a:U[k].id,ty:7});
+ emit(XK.bg_general,[['m','house rules: no phones during {g}, and the loser picks the next game {pinsys}'],['b','fair'],['c','i object to the second rule']],T(2023,3,10,19,30),{a:U.theo,b:U.bea,c:U.oskar});
+ emit(XK.pw_general,[['m','december theme is up: cozy winter scenes ❄️ {pin}'],['a','ooh'],['b','{i:snow}'],['m','^that snowfall is so good {+✨}'],['b','took me forever to dither the sky {+pixelheart}']],T(2026,12,14,20,15),{a:U.lena,b:U.kai});
+ const SAT=Math.floor(T(2026,12,19,11)/1e3);
+ emit(XK.dm_maya,[['m','finished it!!'],['m','{i:cat} {+❤️}{+pixelheart}'],['a','BISCUIT 😭'],['a','^the little scarf {+pixelheart}'],['a',"i'm printing this and framing it"],['m',"it's your christmas present so act surprised"],['a','i have never been more surprised in my life'],
+  ['m','also are we still doing the market on saturday'],['a',`yes!! <t:${SAT}:F>`],['a','theo said he might come'],['m','🎉'],['a','wait did you see the snow forecast'],['m',"||we're going anyway||"],['a','obviously {+😂}']],T(2026,12,15,19,42),{a:U.maya});
+ emit(XK.dm_maya,[['a','biscuit has seen his portrait {e:biscuit}'],['a','{i:cat}'],['m','he looks so smug'],['m','perfect cat {+😂}']],T(2026,12,16,8,55),{a:U.maya});
+ prog(.3,'Writing activity…');
+ /* Activity data, in the format Discord's package uses (one JSON object per line) */
+ const EV={},ev=(t,o)=>add(EV,new Date(t).getFullYear(),JSON.stringify({event_type:o.e,event_id:String(9e6+ ++inc),timestamp:iso(t),...o,e:undefined}));
+ const gidOf=c=>{for(const g of Object.values(G))if(Object.values(g.ch).includes(c))return g.id;return null};
+ for(const m of mine){if(pr(.03))ev(m.t+ri(20,900)*1e3,{e:'message_edited',message_id:m.id,channel_id:m.cid,length:Math.max(1,m.len+ri(-14,6)),word_count:Math.max(1,Math.round(m.len/5)+ri(-2,1))});
+  if(pr(.24))ev(m.t+ri(10,400)*1e3,{e:'add_reaction',emoji_name:pk(['😂','😂','❤️','🔥','👍','💀','🎉','👀','😭','pixelheart','pixelheart','biscuit','gg']),channel_id:m.cid,guild_id:gidOf(m.cid)})}
+ for(let i=0;i<46;i++){const m=pk(mine),t=m.t+ri(5,90)*1e3,len=ri(3,160);ev(t+ri(30,900)*1e3,{e:'message_deleted',message_id:sf(t),channel_id:m.cid,length:len,word_count:Math.max(1,Math.round(len/5.2)),num_urls:pr(.1)?1:0,num_attachments:pr(.12)?1:0,num_embeds:0,num_mentions:pr(.2)?1:0})}
+ for(let i=0;i<18;i++){const t=T(2023,1,5)+R()*(T(2026,11,30)-T(2023,1,5));ev(t,{e:'invite_sent',invite_guild_id:G.pw.id,invite_channel_id:G.pw.ch.general})}
+ const vc=(g,ch,s,mins,sp)=>{const cn=mins*60;ev(s+cn*1e3,{e:'voice_disconnect',duration_connected:cn,duration_participation:Math.round(cn*(.7+R()*.25)),duration_speaking:Math.round(cn*sp*(.7+R()*.6)),channel_id:ch,guild_id:g})};
+ for(const d=new Date(START);d.getTime()<END;d.setDate(d.getDate()+1)){const t=d.getTime(),dw=d.getDay();if(t>=QUIET[0]&&t<QUIET[1])continue;
+  if(dw==5&&inG('bg',t)&&pr(.45))vc(G.bg.id,G.bg.ch['Game Table'],t+20*36e5+ri(0,40)*6e4,ri(90,240),.25);
+  if(dw==3&&d.getDate()<=7&&inG('pw',t))vc(G.pw.id,G.pw.ch.Hangout,t+(20*60+ri(0,20))*6e4,ri(60,130),.3);
+  if(JAM.some(([a,b])=>t>=a&&t<b)&&inG('gj',t))vc(G.gj.id,G.gj.ch['Jam VC'],t+ri(10,15)*36e5,ri(120,360),.2);
+  if(pr(1/11))vc(null,DM.maya,t+ri(19,22)*36e5+ri(0,59)*6e4,ri(15,120),.45);
+  if(t>=T(2023,3,5)&&pr(1/30))vc(null,DM.theo,t+ri(18,21)*36e5,ri(10,50),.45);
+  if(t>=T(2024,1,12)&&pr(1/40))vc(null,GRP,t+ri(19,21)*36e5,ri(60,180),.3)}
+ const gev=(k,ty,t,o={})=>ev(t,{e:ty,guild_id:G[k].id,guild_name:G[k].n,...o});
+ gev('ra','guild_joined',T(2022,11,5,21),{guild_size:2310,invite_code:'retro'});gev('pw','guild_joined',T(2023,1,3,20,10),{guild_size:1});gev('bg','guild_joined',T(2023,3,4,19,2),{guild_size:338,invite_code:'boardgames'});
+ gev('gj','guild_joined',T(2023,6,10,14,30),{guild_size:1240,invite_code:'jamjam'});gev('ra','leave_guild',T(2023,9,18,23,10),{guild_size:2650});gev('gj','leave_guild',T(2024,2,20,22,5),{guild_size:1590});
+ gev('lo','guild_joined',T(2024,3,2,1,30),{guild_size:5420,invite_code:'lofi'});gev('lo','leave_guild',T(2024,3,9,10),{guild_size:5600});gev('gj','guild_joined',T(2025,6,2,18,40),{guild_size:2110,invite_code:'jam2025'});
+ const acc=(t,o)=>ev(t,{e:'user_account_updated',...o});
+ for(const u of['sam','samr','sam.r','samrivera','sam.demo'])ev(T(2023,2,27,22)+ri(0,600)*1e3,{e:'network_action_pomelo_attempt',requested_username:u});
+ acc(T(2023,2,27,22,20),{old_username:'SamR',new_username:'sam.demo'});acc(T(2024,6,10,18),{old_display_name:'Sammy',new_display_name:'Sam'});acc(T(2025,9,1,12),{old_display_name:'Sam',new_display_name:'Sam Rivera'});acc(T(2024,11,3,9),{old_email:'samr.old@example.com',new_email:'sam.demo@example.com'});
+ const rel=(k,t,init,mg)=>ev(t,{e:'update_relationship',is_initiator:init,mutual_guilds:mg,_governance_meta:{safety:{other_user:U[k].id}}});
+ rel('maya',T(2021,6,1,20),true,0);rel('maya',T(2021,6,1,21),false,1);rel('theo',T(2023,3,4,23),false,1);rel('theo',T(2023,3,5,10),true,1);rel('jun',T(2023,6,12,1),true,1);rel('jun',T(2023,6,12,9),false,1);rel('priya',T(2024,9,2,18),false,1);rel('priya',T(2024,9,3,8),true,1);rel('spam',T(2025,2,11,13),true,0);
+ const SUB=[[T(2023,11,1,0),T(2024,5,1,0)],[T(2025,6,1,0),T(2026,6,1,0)],[T(2026,11,20,0),T(2027,11,20,0)]].map(([a,b])=>JSON.stringify({event_type:'subscription_period_scheduled',event_id:String(9e6+ ++inc),scheduled_start_timestamp:pts(a),scheduled_end_timestamp:pts(b)}));
+ prog(.45,'Drawing pictures…');
+ /* the package */
+ const Fl=t=>({size:t.length,text:async()=>t,stream:async()=>new Response(t).body,blob:async()=>new Blob([t])}),Bl=b=>Object.assign(b,{blob:async()=>b}),L=[],put=(p,o)=>L.push([p,Fl(typeof o=='string'?o:JSON.stringify(o))]);
+ const avs={};for(const u of Object.values(U))avs[u.k]=await dIcon(u.spr||[...u.n][0],u.c,1);const meAv=await dIcon('frog','#5865f2',1);
+ put('Account/user.json',{id:ME,username:'sam.demo',global_name:'Sam Rivera',email:'sam.demo@example.com',verified:true,phone:null,has_mobile:false,ip:'203.0.113.42',current_orbs_balance:340,
+  notes:{[U.maya.id]:'Best friend since uni. Cat: Biscuit (orange, chaotic).\nBirthday: March 3.',[U.theo.id]:'Board game rules lawyer. Owes me a rematch at Brass.'},
+  user_sessions:[{user_data:{creation_time:'2025-11-02T09:14:00.000000',approx_last_used_time:'2026-12-16T08:40:00.000000',expiration_time:'2027-01-30T09:14:00.000000',client_info:{ip:'203.0.113.42',os:'Windows',platform:'Discord Client'}}},{user_data:{creation_time:'2026-03-10T12:00:00.000000',approx_last_used_time:'2026-12-15T22:10:00.000000',expiration_time:'2027-03-10T12:00:00.000000',client_info:{ip:'198.51.100.7',os:'Android',platform:'Discord Android'}}},{user_data:{creation_time:'2024-02-10T12:00:00.000000',approx_last_used_time:'2024-03-01T08:00:00.000000',expiration_time:'2024-05-10T12:00:00.000000',client_info:{ip:'192.0.2.15',os:'Linux',platform:'Chrome'}}}],
+  emoji_Frecency:{emojis:{'😂':{totalUses:812},pixelheart:{totalUses:466},'❤️':{totalUses:301},'🔥':{totalUses:188},biscuit:{totalUses:154},'👀':{totalUses:139},'💀':{totalUses:97},'🎉':{totalUses:83},gg:{totalUses:61}}},
+  relationships:[...['maya','theo','jun','priya'].map(k=>({id:U[k].id,type:'FRIEND',user:{username:U[k].h,global_name:U[k].n}})),{id:U.spam.id,type:'BLOCKED',user:{username:U.spam.h,global_name:U.spam.n}}]});
+ put('Account/user_data_exports/discord_harvests/data_subject_access_requests.json',{generated_at:'2026-12-16T09:00:00.000000'});
+ L.push(['Account/avatar.png',meAv],['Account/recent_avatars/1.png',await dIcon('frog','#3ba55d',1)],['Account/recent_avatars/2.png',await dIcon('slime','#eb459e',1)],['Account/recent_avatars/3.png',await dIcon('S','#f0b232',1)],[`Servers/${G.pw.id}/icon.png`,await dIcon('heart','#4752c4',0)]);
+ for(const[n,e]of Object.entries(EMO))L.push([`Servers/${G.pw.id}/emoji/${e.id}.png`,await dIcon(e.s,DEMO_SPR[e.s]?'none':'#3ba55d',0)]);
+ put('Ads/traits.json',{settings_locale:'en-US',reg_country_code:'US',reg_region_code:'OR',age_group:'25-34'});
+ put('Servers/index.json',{[G.pw.id]:G.pw.n,[G.bg.id]:G.bg.n,[G.gj.id]:G.gj.n});
+ put(`Servers/${G.pw.id}/guild.json`,{id:G.pw.id,name:G.pw.n,roles:{[sf(T(2023,1,3,20,12))]:{name:'Admin',position:3},[sf(T(2023,1,3,20,13))]:{name:'Pixel Pal',position:2},[sf(T(2023,1,3,20,14))]:{name:'Newcomer',position:1}}});
+ put(`Servers/${G.pw.id}/channels.json`,Object.entries(G.pw.ch).map(([n,id],i)=>({id,name:n,type:n=='Hangout'?'GUILD_VOICE':'GUILD_TEXT',position:i})));
+ put(`Servers/${G.pw.id}/emoji.json`,Object.entries(EMO).map(([name,e])=>({name,id:e.id})));put(`Servers/${G.bg.id}/guild.json`,{id:G.bg.id,name:G.bg.n});put(`Servers/${G.gj.id}/guild.json`,{id:G.gj.id,name:G.gj.n});
+ const idx={};
+ for(const[cid,ms]of Object.entries(PK)){const x=X.find(x=>cidOf(x)==cid);let cj;
+  if(x.dm){cj={id:cid,type:'DM',recipients:[ME,U[x.dm].id]};idx[cid]='Direct Message with '+U[x.dm].h}
+  else if(x.k=='grp'){cj={id:cid,type:'GROUP_DM',name:'dice goblins',recipients:[ME,...x.fix.map(k=>U[k].id)]};idx[cid]='dice goblins'}
+  else if(x.g=='ra')cj={id:cid,type:'GUILD_TEXT',guild:{id:G.ra.id}};/* a server you left: Discord gives no names */
+  else{cj={id:cid,type:'GUILD_TEXT',name:x.c,guild:{id:G[x.g].id,name:G[x.g].n}};idx[cid]=x.c+', '+G[x.g].n}
+  put(`Messages/c${cid}/channel.json`,cj);put(`Messages/c${cid}/messages.json`,ms)}
+ put('Messages/index.json',idx);
+ for(const[y,a]of Object.entries(EV))put(`Activity/tns/events-${y}-00000-of-00001.json`,a.join('\n'));put('Activity/reporting/events-2026-00000-of-00001.json',SUB.join('\n'));
+ put('Activity/empty.json','[]');put('Programs/empty-too.json','{}');put('Programs/demo-app.json',{note:'Fake demo file',items:[1,2,3]});
+ /* the capture: everyone else's messages in the DMs with Maya and Theo, the group DM and the busiest server channels */
+ const C=[],cput=(p,o)=>C.push([p,Fl(JSON.stringify(o))]),capX=X.filter(x=>x.cap),present=sf(T(2026,12,16,9,30)),chans={};
+ for(const x of capX){const cid=cidOf(x),f=`channels/${cid}.json`,dm=!x.g,o={name:x.dm?null:x.k=='grp'?'dice goblins':x.c,kind:dm?'dm':'guild',guildId:dm?null:G[x.g].id,stored:(CP[cid]||[]).length,messages:(CP[cid]||[]).length,status:'complete',coverage:[['0',present]],present,file:f};
+  if(dm)o.recipients=x.dm?[U[x.dm].id]:x.fix.map(k=>U[k].id);chans[cid]=o;cput(f,{id:cid,name:o.name,kind:o.kind,guildId:o.guildId,guildName:dm?null:G[x.g].n,messages:CP[cid]||[],own:OWN[cid]||[]})}
+ const users={};for(const u of Object.values(U))if(u.k!='spam'){users[u.id]={username:u.h,global_name:u.n,avatar:`avatars/${u.id}.png`,...(u.bot?{bot:true}:{})};C.push([`avatars/${u.id}.png`,Bl(avs[u.k])])}
+ cput('users.json',users);cput('manifest.json',{format:'ddv-capture',version:1,kind:'export',tool:'ddv-demo',exportedAt:'2026-12-16T09:30:00.000Z',mode:'integrated',scope:'others',filtered:true,me:{id:ME,username:'sam.demo',global_name:'Sam Rivera',avatar:null},
+  counts:{channels:capX.length,messages:Object.values(chans).reduce((a,c)=>a+c.messages,0),users:Object.keys(users).length},guilds:{[G.pw.id]:{name:G.pw.n},[G.bg.id]:{name:G.bg.n}},channels:chans});
+ const cap=await readCap(C,'demo-capture.zip');
+ /* attachment pictures: a few variants per kind, shared by file name */
+ const AV={};S.demoA={};for(const[f,[k,v]]of Object.entries(ATT)){const key=k+v;AV[key]??=URL.createObjectURL(await dArt(k,v));S.demoA[f]=AV[key]}
+ prog(.6,'Loading demo…');
+ /* the bar goes in before the chat is drawn, so the chat still opens at the very bottom */
+ $('#main').insertAdjacentHTML('afterbegin','<div class="dbn">Demo · all data is fake and nothing is saved<button type="button" data-a="clr">Load your own data</button></div>');
+ await ingest(L,cap?[cap]:[],{r:'home',v:'ch',ch:DM.maya})}
 /* ---------- insights ---------- */
 const CC=new WeakMap,STOP=new Set(`the and for that this with you your are was have not but can from they his her she him them has had were been will would there their what when who which about just like get got out all one its into also than then too any our more some how why did does done very here only over such yes yeah okay you're it's i'm don't dont ive i've its that's lol`.split(' ')),lv=(c,mx)=>c?1+Math.floor(c/mx*3.999):0;
 const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WDL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],hr=h=>!S.cfg.h12?String(h).padStart(2,'0')+':00':`${h%12||12}:00 ${h<12?'AM':'PM'}`,hl=h=>!S.cfg.h12?h:(h%12||12)+(h<12?'a':'p'),iso=k=>new Date(k*864e5).toISOString().slice(0,10),dmy=k=>iso(k).split('-').reverse().join('/'),dlong=k=>new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'UTC'}).format(k*864e5);
