@@ -6,7 +6,7 @@ Explore the package from Discord's "Request your Data": your chats, search, stat
 
 **[Open it](https://algreion.github.io/discord-data-visualizer/)** · **[Try the demo](https://algreion.github.io/discord-data-visualizer/#demo)**
 
-![A DM in the visualizer, shown like Discord](readme-1.png)
+![A DM in the visualizer, shown like Discord](images/readme-1.png)
 
 I made this for myself, since Discord gives you hundreds of unreadable JSON files, but others might find it useful too.
 
@@ -20,12 +20,12 @@ I made this for myself, since Discord gives you hundreds of unreadable JSON file
 - **Export:** to JSON, Markdown or text. Every file in the package is browsable.
 - **Multiple accounts:** several packages, in 9 languages.
 
-![A chat and activity charts in the visualizer](readme-2.png)
+![A chat and activity charts in the visualizer](images/readme-2.png)
 
 ## Share card
 Make a picture of your stats for any year, server or channel, sized for a post or a story. Your name, avatar, top emoji and top words are optional.
 
-<img src="readme-3.png" width="360" alt="A share card made from the demo">
+<img src="images/readme-3.png" width="360" alt="A share card made from the demo">
 
 ## Getting your data
 1. Press the cogwheel in the bottom-left of Discord to open **User Settings**.
