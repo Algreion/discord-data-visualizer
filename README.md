@@ -9,14 +9,7 @@ To request your data:
 2. Select "Request my Data" (last option in "How Discord Uses My Data").
 3. Select everything, and confirm.
 4. Discord will email you in a few days at most with a .zip file.
-5. You can then upload the whole .zip in this visualizer.
-
-## Discord Capture
-Bookmarklet which can be gotten from settings which can export all your messages directly, can be run on discord.com.
-Instructions on how to use it are in its Data tab, but generally:
-1. Run it on Discord, choose mode (use Companion if you have the Discord Export, else Archive).
-2. Go through DMs and servers you want to save.
-3. You can then export them as a zip from the Data section, and load them through the visualizer.
+5. You can then open the whole .zip in this visualizer.
 
 ## Quirks
 Due to how Discord packages the data they give you, some things are inevitable:
