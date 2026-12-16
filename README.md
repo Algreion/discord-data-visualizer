@@ -53,5 +53,8 @@ Packages in English, Italian, Spanish, French, German, Dutch, Polish, Japanese a
 ## Use it offline
 Download `index.html` and open it in your browser. It's a single file with nothing to install or build.
 
+## Related
+To add other people's messages, see [Discord Capture](https://github.com/Algreion/discord-capture), a separate, unofficial bookmarklet.
+
 ## License
 [MIT](LICENSE)
