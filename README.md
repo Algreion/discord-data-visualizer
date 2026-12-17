@@ -12,13 +12,13 @@ I made this for myself, since Discord gives you hundreds of unreadable JSON file
 
 ## Features
 - **Your chats:** DMs and servers, shown like Discord.
-- **Search:** by text, channel, date or regex.
-- **Insights:** streaks, heatmaps, top words and emoji.
-- **Account history:** names, servers, friends and Nitro over time.
-- **Deleted and edited:** when and where, with their length.
-- **Voice time:** calls and voice channel sessions.
+- **Search:** by text, channel, date or regex, charted over time.
+- **Insights:** streaks, heatmaps, top words and emoji, by year.
 - **Export:** to JSON, Markdown or text. Every file in the package is browsable.
-- **Multiple accounts:** several packages, in 9 languages.
+- **Account history:** names, servers, friends and Nitro over time.
+- **Voice time:** calls and voice channel sessions.
+- **Attachments:** every picture and video you sent, in one gallery.
+- **Multiple accounts:** several packages, in any language.
 
 ![A chat and activity charts in the visualizer](images/readme-2.png)
 
@@ -35,9 +35,11 @@ Make a picture of your stats for any year, server or channel, sized for a post o
 
 Discord emails a download link, usually within a few days (at most 30). The link stays active for 30 days. Open the ZIP in the visualizer as it is.
 
+See also [Discord's official article](https://support.discord.com/hc/articles/360004957991) on requesting your data.
+
 ## Privacy
 - Your package is read in your browser and never leaves your device.
-- The page only connects to Discord when you click an attachment, loading it from `cdn.discordapp.com` or `media.discordapp.net`. **Fully local mode** in Settings turns that off.
+- The page only connects to Discord to load attachments, from `cdn.discordapp.com` or `media.discordapp.net`, by default only when you click one. Setting **Attachments** to Never in Settings turns that off.
 - Renames and other changes are saved in your browser. You can turn this off or clear it in Settings.
 
 The page's security policy blocks every other connection (`connect-src 'none'`).
@@ -48,7 +50,7 @@ These come from how Discord builds the package:
 - Servers you left keep their names, but most of their channels show as "Unknown channel". You can rename them.
 - Deleted messages can't be read. The package only records their length and word count.
 
-Packages in English, Italian, Spanish, French, German, Dutch, Polish, Japanese and Korean all work. Any recent Chrome, Edge, Firefox or Safari works; on phones, use Choose ZIP.
+Packages in any language work: folders are recognised by what’s inside them. Any recent Chrome, Edge, Firefox or Safari works; on phones, use Choose ZIP.
 
 ## Use it offline
 Download `index.html` and open it in your browser. It's a single file with nothing to install or build.
