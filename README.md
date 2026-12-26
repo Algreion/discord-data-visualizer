@@ -40,7 +40,7 @@ See also [Discord's official article](https://support.discord.com/hc/articles/36
 ## Privacy
 - Your package is read in your browser and never leaves your device.
 - The page only connects to Discord to load attachments, from `cdn.discordapp.com` or `media.discordapp.net`, by default only when you click one. Setting **Attachments** to Never in Settings turns that off.
-- Renames and other changes are saved in your browser. You can turn this off or clear it in Settings.
+- Renames and other changes are saved in your browser. In Settings you can clear them, or turn on **Don't remember changes** so that only that choice is saved.
 
 The page's security policy blocks every other connection (`connect-src 'none'`).
 
@@ -51,6 +51,8 @@ These come from how Discord builds the package:
 - Deleted messages can't be read. The package only records their length and word count.
 
 Packages in any language work: folders are recognised by what’s inside them. Any recent Chrome, Edge, Firefox or Safari works; on phones, use Choose ZIP.
+
+Older packages, with messages in `.csv` files (before about March 2024), should open too. This hasn’t been tested on a real one yet.
 
 ## Use it offline
 Download `index.html` and open it in your browser. It's a single file with nothing to install or build.
